@@ -1,0 +1,22 @@
+# Octane (FrankenPHP) and Vite (dev mode) run in one container: the production app image plus Node.
+# Vite is served on its own port; HAProxy's live frontend routes https://<APP_HOST>:5173 to it.
+services:
+  <PROJECT>_frontend:
+    build:
+      context: .
+      dockerfile: live/frontend-dev.Dockerfile
+    image: <PROJECT>:dev
+    user: "1000:1000"
+    environment:
+      APP_HOST: <APP_HOST>
+      # Caddy (FrankenPHP) needs writable config/data dirs when not running as root
+      XDG_CONFIG_HOME: /tmp/xdg/config
+      XDG_DATA_HOME: /tmp/xdg/data
+      HOME: /tmp
+    volumes:
+      - <PATH/TO/PROJECT/FILES>:/app:z
+# After changing frontend-dev.Dockerfile or frontend-dev-entrypoint.sh, rebuild the dev image:
+#   docker compose -f compose.yaml -f live/compose.override.yaml build
+# Needs HAProxy to publish :5173 with the wildcard cert (deploy.sh --live registers the Vite route).
+# The entrypoint runs `php artisan octane:frankenphp` and `npx vp dev`: adjust both for a project that
+# uses a different server or plain `vite` (and /app / the Node version to match its Dockerfile).

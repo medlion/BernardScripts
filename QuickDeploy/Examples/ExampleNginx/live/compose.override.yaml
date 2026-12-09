@@ -1,0 +1,20 @@
+# Vite (dev mode) runs inside the frontend container, which is the production nginx image plus Node.
+# The previous setup, with a separate node service, is kept in compose.override.node.yaml.
+# After changing frontend-dev.Dockerfile or frontend-dev-entrypoint.sh, rebuild the dev image:
+#   docker compose -f compose.yaml -f live/compose.override.yaml build
+services:
+  <PROJECT>_frontend:
+    build:
+      context: .
+      dockerfile: live/frontend-dev.Dockerfile
+    image: <PROJECT>:frontend-dev
+    environment:
+      APP_HOST: <APP_HOST>
+    volumes:
+      - <PATH/TO/PROJECT/FILES>:/var/www:z
+      - <PATH/TO/BUILD/FOLDER>/<PROJECT>/live/nginx.conf:/etc/nginx/nginx.conf:ro,z
+
+  <PROJECT>_backend:
+    user: "1000:1000"
+    volumes:
+      - <PATH/TO/PROJECT/FILES>:/var/www:z

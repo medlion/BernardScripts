@@ -1,0 +1,12 @@
+services:
+  <PROJECT>_frontend:
+    image: <PROJECT>:app
+    env_file:
+      - <PATH/TO/PROJECT/FILES>/.env
+    networks:
+      - default
+      - proxy
+
+networks:
+  proxy:
+    external: true
