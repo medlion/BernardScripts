@@ -1,6 +1,6 @@
 #!/bin/bash
 # Deploys the project named after the current directory (just the last path part).
-# Usage: deployproject.sh [--live] [--build]   (run from inside the project folder)
+# Usage: deployproject.sh [--live] [--build] [--clean]   (run from inside the project folder)
 # Errors out if DEPLOY_BASE_DIR has no folder with that name.
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
